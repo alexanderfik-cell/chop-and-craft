@@ -66,12 +66,12 @@ function spawnWave(g) {
 }
 
 export function handleWaveVote(g, pid) {
-  if (!g || g.status !== "playing" || g.zombies.length) return { ok: false, error: "Сначала нужно победить всех зомби." };
+  if (!g || g.status !== "playing") return { ok: false, error: "Игра недоступна." };
   if (!g.players[pid]) return { ok: false, error: "Игрок не найден." };
   if (!g.waveVotes.includes(pid)) g.waveVotes.push(pid);
   const total = Object.keys(g.players).length;
   if (total > 0 && g.waveVotes.length >= total) {
-    spawnWave(g); addLog(g, `Все готовы! Волна #${g.wave} началась.`); g.wave++; g.waveVotes = []; g.nextWaveAt = Date.now() + 35000;
+    spawnWave(g); g.waveStartedAt = Date.now();addLog(g, `Все готовы! Волна #${g.wave} началась.`); g.wave++; g.waveVotes = []; g.nextWaveAt = Date.now() + 35000;
     return { ok: true, started: true };
   }
   return { ok: true, started: false };
@@ -136,6 +136,13 @@ function collidesWall(x, y, radius, walls) { return walls.find(w => Math.hypot(x
 export function tickChopCraftGame(g, dt) {
   if (!g || g.status !== "playing") return;
   const now = Date.now();
+  if (g.zombies.length > 0 && g.waveStartedAt && now - g.waveStartedAt >= 90000) {
+  spawnWave(g);
+  addLog(g, `⏩ Автопропуск! Началась волна #${g.wave}.`);
+  g.wave++;
+  g.waveVotes = [];
+  g.waveStartedAt = now;
+}
   if (g.zombies.length === 0 && now >= g.nextWaveAt) { g.nextWaveAt = now + 35000; addLog(g, "Все зомби побеждены. Можно вызвать следующую волну голосованием."); }
   for (const list of Object.values(g.nodes)) for (const n of list) if (n.hp <= 0 && now >= n.respawnAt) { n.hp = n.maxHp; n.damageStage = 0; }
 
