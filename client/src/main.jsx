@@ -3,7 +3,8 @@ import { createRoot } from "react-dom/client";
 import { io } from "socket.io-client";
 import "./style.css";
 
-const socket = io("https://onrender.com");
+const socket = io("https://chop-and-craft.onrender.com");
+
 
 function GameView({ room, code, messages, draft, setDraft, sendMessage, leave, onRestart }) {
   const canvasRef = useRef(null);
