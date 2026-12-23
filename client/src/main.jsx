@@ -371,7 +371,7 @@ function GameView({ room, code, messages, draft, setDraft, sendMessage, leave, o
         </div>
       </div>
 
-      {game.nextWaveIn !== null && (
+      {(
         <div style={{ position: "fixed", top: isMobile ? "54px" : "72px", left: "50%", transform: "translateX(-50%)", zIndex: 55, display: "flex", flexDirection: "column", alignItems: "center", gap: "5px", background: "rgba(15,23,42,0.92)", padding: "8px 12px", borderRadius: "12px", border: "1px solid #475569", whiteSpace: "nowrap" }}>
           <span style={{ fontSize: "12px" }}>Следующая волна · готово {game.waveVoteCount}/{game.waveVoteTotal}</span>
           <button className="primary" disabled={game.hasVoted} onClick={() => socket.emit("game:waveVote", { code }, r => { if (!r?.ok) setCraftErr(r.error || "Не удалось проголосовать"); })} style={{ padding: "7px 12px", fontSize: "12px" }}>{game.hasVoted ? "✓ Вы проголосовали" : "⚡ Вызвать волну сейчас"}</button>
