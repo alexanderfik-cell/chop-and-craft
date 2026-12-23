@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { io } from "socket.io-client";
 import "./style.css";
 
-const socket = io(import.meta.env.VITE_SERVER_URL || "http://localhost:3001");
+const socket = io("https://onrender.com");
 
 function GameView({ room, code, messages, draft, setDraft, sendMessage, leave, onRestart }) {
   const canvasRef = useRef(null);
